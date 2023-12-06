@@ -1,7 +1,7 @@
 name: Java Unit Test
 on:
   push:
-    branches: [ feature/github-actions-unit-test ]
+    branches: [ main ]
 jobs:
   build:
     runs-on: ubuntu-latest
