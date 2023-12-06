@@ -12,7 +12,7 @@ jobs:
         uses: actions/setup-java@v2
         with:
           java-version: '17'
-          distribution: 'corretto'
+          distribution: 'adopt'
       - name: Change to app directory
         run: cd app
       - name: Build and test with Maven
