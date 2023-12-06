@@ -1,7 +1,7 @@
-name: Java CI
+name: Java Unit Test
 on:
   push:
-    branches: [ main ]
+    branches: [ feature/github-actions-unit-test ]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,7 +13,5 @@ jobs:
         with:
           java-version: '17'
           distribution: 'adopt'
-      - name: Change to app directory
-        run: cd app
       - name: Build and test with Maven
-        run: mvn --batch-mode test
+        run: mvn --batch-mode -f app/pom.xml test
