@@ -1,4 +1,4 @@
-package com.jjeanjacques.digibank.rest;
+package com.jjeanjacques.digibank.adapter.input.rest;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
