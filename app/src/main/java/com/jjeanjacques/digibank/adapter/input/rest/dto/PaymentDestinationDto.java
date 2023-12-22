@@ -1,4 +1,4 @@
-package com.jjeanjacques.digibank.rest.dto;
+package com.jjeanjacques.digibank.adapter.input.rest.dto;
 
 public record PaymentDestinationDto(
         String pixKey,
