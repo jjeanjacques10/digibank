@@ -6,14 +6,11 @@ import com.jjeanjacques.digibank.adapter.input.rest.dto.SuccessResponse;
 import com.jjeanjacques.digibank.domain.model.Payment;
 import com.jjeanjacques.digibank.domain.service.PaymentService;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.beans.ConstructorProperties;
+import java.util.List;
 
 
 @RestController
@@ -36,7 +33,7 @@ public class PaymentController {
     }
 
     @GetMapping
-    public ResponseEntity getPayments() {
+    public ResponseEntity<PaymentDto[]> getPayments() {
         var payment = objectMapper.convertValue(paymentService.listPayments(), PaymentDto[].class);
         return ResponseEntity.ok(payment);
     }

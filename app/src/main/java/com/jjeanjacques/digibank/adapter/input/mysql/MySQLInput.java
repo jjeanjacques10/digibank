@@ -6,11 +6,9 @@ import com.jjeanjacques.digibank.domain.model.PaymentDestination;
 import com.jjeanjacques.digibank.domain.model.PaymentRecurrence;
 import com.jjeanjacques.digibank.domain.port.input.ListPaymentsToDatabase;
 import com.jjeanjacques.digibank.domain.port.output.PaymentRepository;
-import com.jjeanjacques.digibank.domain.port.output.SavePaymentToDatabase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.LinkedList;
 import java.util.List;
 
 @Service
