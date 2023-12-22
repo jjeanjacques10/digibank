@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record PaymentDto(
+        String id,
         @NotNull(message = "createdAt cannot be null")
         LocalDateTime createdAt,
         LocalDateTime processedAt,

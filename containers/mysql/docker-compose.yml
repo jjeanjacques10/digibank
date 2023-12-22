@@ -1,17 +1,19 @@
 version: '3.1'
 services:
-  database-manga:
+  database:
     image: mysql:5.7
     restart: always
     environment:
-      MYSQL_DATABASE: 'mydatabase'
+      MYSQL_DATABASE: 'digibankbd'
       MYSQL_USER: 'jjuser'
       MYSQL_PASSWORD: 'password-secret'
       MYSQL_ROOT_PASSWORD: 'password-secret'
+      MYSQL_INITDB_FILES: '/docker-entrypoint-initdb.d/init.sql'
     ports:
       - '3306:3306'
     volumes:
-      - my-db:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - digibank-db:/var/lib/mysql
 
 volumes:
-  my-db:
+  digibank-db:

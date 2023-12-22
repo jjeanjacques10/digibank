@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: password-secret
+    url: jdbc:mysql://localhost:3306/digibankbd?useSSL=false
+  jpa:
+    hibernate.ddl.auto: create
+    show-sql: true

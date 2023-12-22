@@ -6,6 +6,10 @@ import com.jjeanjacques.digibank.adapter.input.rest.dto.SuccessResponse;
 import com.jjeanjacques.digibank.domain.model.Payment;
 import com.jjeanjacques.digibank.domain.service.PaymentService;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,17 +17,12 @@ import java.beans.ConstructorProperties;
 
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/payment")
 public class PaymentController {
 
     private final PaymentService paymentService;
     private final ObjectMapper objectMapper;
-
-
-    private PaymentController(PaymentService paymentService, ObjectMapper objectMapper) {
-        this.paymentService = paymentService;
-        this.objectMapper = objectMapper;
-    }
 
     @PostMapping
     public ResponseEntity<SuccessResponse> create(@RequestBody @Valid PaymentDto request) {

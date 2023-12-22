@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Payment {
-    private String paymentId;
+    private String id;
     private LocalDateTime createdAt;
     private LocalDateTime processedAt;
     private BigDecimal value;
