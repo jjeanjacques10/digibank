@@ -1,5 +1,7 @@
 package com.jjeanjacques.digibank.adapter.input.rest;
 
+import com.jjeanjacques.digibank.domain.exceptions.InvalidPaymentDate;
+import com.jjeanjacques.digibank.domain.exceptions.InvalidScheduling;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,10 +18,20 @@ import java.util.Map;
 public class PaymentControllerAdvice {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<?> invalidFields(MethodArgumentNotValidException ex, HttpServletRequest request) {
+    public ResponseEntity<Map<String, List<String>>> invalidFields(MethodArgumentNotValidException ex, HttpServletRequest request) {
         List<String> errors = new ArrayList<>();
 
         ex.getAllErrors().forEach(err -> errors.add(err.getDefaultMessage()));
+
+        Map<String, List<String>> result = new HashMap<>();
+        result.put("errors", errors);
+
+        return new ResponseEntity<>(result, HttpStatus.UNPROCESSABLE_ENTITY);
+    }
+
+    @ExceptionHandler({InvalidPaymentDate.class, InvalidScheduling.class})
+    public ResponseEntity<Map<String, List<String>>> invalidRequest(RuntimeException ex, HttpServletRequest request) {
+        List<String> errors = List.of(ex.getMessage());
 
         Map<String, List<String>> result = new HashMap<>();
         result.put("errors", errors);

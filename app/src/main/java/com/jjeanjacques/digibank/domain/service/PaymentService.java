@@ -1,13 +1,14 @@
 package com.jjeanjacques.digibank.domain.service;
 
-import com.jjeanjacques.digibank.domain.enums.Status;
 import com.jjeanjacques.digibank.domain.model.Payment;
 import com.jjeanjacques.digibank.domain.port.input.ListPaymentsToDatabase;
 import com.jjeanjacques.digibank.domain.port.output.SavePaymentToDatabase;
+import com.jjeanjacques.digibank.domain.service.validations.SchedulingService;
+import com.jjeanjacques.digibank.domain.service.validations.StatusService;
+import com.jjeanjacques.digibank.domain.service.validations.Validation;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @NoArgsConstructor
@@ -16,10 +17,19 @@ public class PaymentService {
 
     private SavePaymentToDatabase savePaymentToDatabase;
     private ListPaymentsToDatabase listPaymentsToDatabase;
+    private List<Validation> validations = List.of(
+            new StatusService(),
+            new SchedulingService()
+    );
+
+    public PaymentService(SavePaymentToDatabase savePaymentToDatabase, ListPaymentsToDatabase listPaymentsToDatabase) {
+        this.savePaymentToDatabase = savePaymentToDatabase;
+        this.listPaymentsToDatabase = listPaymentsToDatabase;
+    }
 
 
     public void processPayment(Payment payment) {
-        this.setPaymentsStatus(payment);
+        validations.forEach(validation -> validation.execute(payment));
         savePaymentToDatabase.saveTransaction(payment);
     }
 
@@ -27,11 +37,5 @@ public class PaymentService {
         return listPaymentsToDatabase.listAll();
     }
 
-    public void setPaymentsStatus(Payment payment) {
-        if (LocalDateTime.now().equals(payment.getCreatedAt())) {
-            payment.setStatus(Status.EFETUADO);
-        } else if (LocalDateTime.now().isAfter(payment.getCreatedAt())) {
-            payment.setStatus(Status.AGENDADO);
-        }
-    }
+
 }
