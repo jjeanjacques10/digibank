@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class StatusServiceTest {
 
     @Test
-    void testExecuteWithFutureDate() {
+    void shouldExecuteWithFutureDate() {
         StatusService statusService = new StatusService();
         Payment payment = new Payment();
         payment.setCreatedAt(LocalDateTime.now().plusDays(1));
@@ -24,7 +24,7 @@ class StatusServiceTest {
     }
 
     @Test
-    void testExecuteWithPastDate() {
+    void shouldExecuteWithPastDate() {
         StatusService statusService = new StatusService();
         Payment payment = new Payment();
         payment.setCreatedAt(LocalDateTime.now().minusDays(1));

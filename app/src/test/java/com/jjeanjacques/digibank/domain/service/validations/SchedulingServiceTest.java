@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class SchedulingServiceTest {
 
     @Test
-    void testExecuteWithValidValuesWeekly() {
+    void shouldExecuteWithValidValuesWeekly() {
         SchedulingService schedulingService = new SchedulingService();
         Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(5), Frequency.WEEKLY));
@@ -25,7 +25,7 @@ class SchedulingServiceTest {
     }
 
     @Test
-    void testExecuteWithValidValuesMonthly() {
+    void shouldExecuteWithValidValuesMonthly() {
         SchedulingService schedulingService = new SchedulingService();
         Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(361), Frequency.MONTHLY));
@@ -35,7 +35,7 @@ class SchedulingServiceTest {
     }
 
     @Test
-    void testExecuteWithValidValuesQuarterly() {
+    void shouldExecuteWithValidValuesQuarterly() {
         SchedulingService schedulingService = new SchedulingService();
         Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(1090), Frequency.QUARTERLY));
@@ -45,7 +45,7 @@ class SchedulingServiceTest {
     }
 
     @Test
-    void testExecuteWithValidValuesSemiannual() {
+    void shouldExecuteWithValidValuesSemiannual() {
         SchedulingService schedulingService = new SchedulingService();
         Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(1277), Frequency.SEMIANNUAL));
@@ -55,7 +55,7 @@ class SchedulingServiceTest {
     }
 
     @Test
-    void testExecuteWithInvalidValues() {
+    void shouldExecuteWithInvalidValues() {
         SchedulingService schedulingService = new SchedulingService();
         Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(50), Frequency.SEMIANNUAL));
@@ -65,7 +65,7 @@ class SchedulingServiceTest {
     }
 
     @Test
-    void testExecuteWithInValidDate() {
+    void shouldExecuteWithInValidDate() {
         SchedulingService schedulingService = new SchedulingService();
         Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(400), Frequency.WEEKLY));
