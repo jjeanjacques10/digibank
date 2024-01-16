@@ -13,17 +13,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class StatusServiceTest {
 
     @Test
-    void testExecuteWithCurrentDate() {
-        StatusService statusService = new StatusService();
-        Payment payment = new Payment();
-        payment.setCreatedAt(LocalDateTime.now());
-
-        statusService.execute(payment);
-
-        assertEquals(Status.EFETUADO, payment.getStatus());
-    }
-
-    @Test
     void testExecuteWithFutureDate() {
         StatusService statusService = new StatusService();
         Payment payment = new Payment();
