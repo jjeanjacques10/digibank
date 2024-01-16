@@ -1,5 +1,6 @@
 package com.jjeanjacques.digibank.adapter.entity;
 
+import com.jjeanjacques.digibank.domain.enums.Frequency;
 import com.jjeanjacques.digibank.domain.enums.Status;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -41,7 +42,7 @@ public class PaymentEntity {
     private LocalDateTime finalDate;
 
     @Column(name = "recurrence_frequency")
-    private Integer frequency;
+    private Frequency frequency;
 
     @Column(name = "destination_pix_key")
     private String pixKey;
