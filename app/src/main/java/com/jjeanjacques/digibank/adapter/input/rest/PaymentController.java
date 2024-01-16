@@ -4,13 +4,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jjeanjacques.digibank.adapter.input.rest.dto.PaymentDto;
 import com.jjeanjacques.digibank.adapter.input.rest.dto.SuccessResponse;
 import com.jjeanjacques.digibank.domain.model.Payment;
+import com.jjeanjacques.digibank.domain.service.ListPaymentService;
 import com.jjeanjacques.digibank.domain.service.PaymentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 
 @RestController
@@ -19,6 +18,7 @@ import java.util.List;
 public class PaymentController {
 
     private final PaymentService paymentService;
+    private final ListPaymentService listPaymentService;
     private final ObjectMapper objectMapper;
 
     @PostMapping
@@ -34,7 +34,7 @@ public class PaymentController {
 
     @GetMapping
     public ResponseEntity<PaymentDto[]> getPayments() {
-        var payment = objectMapper.convertValue(paymentService.listPayments(), PaymentDto[].class);
+        var payment = objectMapper.convertValue(listPaymentService.listPayments(), PaymentDto[].class);
         return ResponseEntity.ok(payment);
     }
 }
