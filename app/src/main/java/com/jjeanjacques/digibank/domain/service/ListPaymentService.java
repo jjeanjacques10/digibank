@@ -16,4 +16,8 @@ public class ListPaymentService {
     public List<Payment> listPayments() {
         return listPaymentsToDatabase.listAll();
     }
+
+    public Payment findById(String paymentId) {
+        return listPaymentsToDatabase.findById(paymentId);
+    }
 }
