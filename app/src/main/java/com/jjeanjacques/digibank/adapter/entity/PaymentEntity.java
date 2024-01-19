@@ -1,6 +1,7 @@
 package com.jjeanjacques.digibank.adapter.entity;
 
 import com.jjeanjacques.digibank.domain.enums.Frequency;
+import com.jjeanjacques.digibank.domain.enums.PixType;
 import com.jjeanjacques.digibank.domain.enums.Status;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -11,7 +12,6 @@ import org.hibernate.annotations.GenericGenerator;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 
 @Entity
@@ -25,8 +25,8 @@ public class PaymentEntity {
     @Id
     @GeneratedValue(generator = "uuid2")
     @GenericGenerator(name = "uuid2", strategy = "org.hibernate.id.UUIDGenerator")
-    @Column(name = "id", columnDefinition = "BINARY(16)")
-    private UUID id;
+    @Column(name = "id", columnDefinition = "VARCHAR(255)")
+    private String id;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -41,14 +41,16 @@ public class PaymentEntity {
     @Column(name = "recurrence_final_date")
     private LocalDateTime finalDate;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "recurrence_frequency")
     private Frequency frequency;
 
     @Column(name = "destination_pix_key")
     private String pixKey;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "destination_type_pix_key")
-    private String typePixKey;
+    private PixType typePixKey;
 
     @Enumerated(EnumType.STRING)
     private Status status;

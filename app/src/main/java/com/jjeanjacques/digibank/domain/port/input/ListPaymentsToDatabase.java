@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface ListPaymentsToDatabase {
     List<Payment> listAll();
+
+    Payment findById(String id);
 }

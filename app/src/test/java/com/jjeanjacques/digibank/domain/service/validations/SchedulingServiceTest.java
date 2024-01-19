@@ -14,10 +14,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SchedulingServiceTest {
 
+    private SchedulingService schedulingService = new SchedulingService();
+    private Payment payment = new Payment();
+
     @Test
     void shouldExecuteWithValidValuesWeekly() {
-        SchedulingService schedulingService = new SchedulingService();
-        Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(5), Frequency.WEEKLY));
         payment.setValue(BigDecimal.valueOf(45.0));
 
@@ -26,8 +27,6 @@ class SchedulingServiceTest {
 
     @Test
     void shouldExecuteWithValidValuesMonthly() {
-        SchedulingService schedulingService = new SchedulingService();
-        Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(361), Frequency.MONTHLY));
         payment.setValue(BigDecimal.valueOf(80.0));
 
@@ -36,8 +35,6 @@ class SchedulingServiceTest {
 
     @Test
     void shouldExecuteWithValidValuesQuarterly() {
-        SchedulingService schedulingService = new SchedulingService();
-        Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(1090), Frequency.QUARTERLY));
         payment.setValue(BigDecimal.valueOf(129));
 
@@ -46,8 +43,6 @@ class SchedulingServiceTest {
 
     @Test
     void shouldExecuteWithValidValuesSemiannual() {
-        SchedulingService schedulingService = new SchedulingService();
-        Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(1277), Frequency.SEMIANNUAL));
         payment.setValue(BigDecimal.valueOf(129));
 
@@ -56,8 +51,6 @@ class SchedulingServiceTest {
 
     @Test
     void shouldExecuteWithInvalidValues() {
-        SchedulingService schedulingService = new SchedulingService();
-        Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(50), Frequency.SEMIANNUAL));
         payment.setValue(BigDecimal.valueOf(200.0));
 
@@ -66,8 +59,6 @@ class SchedulingServiceTest {
 
     @Test
     void shouldExecuteWithInValidDate() {
-        SchedulingService schedulingService = new SchedulingService();
-        Payment payment = new Payment();
         payment.setPaymentRecurrence(new PaymentRecurrence(LocalDateTime.now().plusDays(400), Frequency.WEEKLY));
         payment.setValue(BigDecimal.valueOf(45.0));
 
