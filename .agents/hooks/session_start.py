@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """SessionStart: injeta o essencial do harness como additionalContext."""
+import re
 import subprocess
 
 from _lib import ROOT, config, emit_context, payload
@@ -15,8 +16,8 @@ def git(*args):
 def active_specs():
     found = []
     for spec in sorted(ROOT.glob("specs/*/SPEC.md")):
-        head = spec.read_text(errors="ignore")[:400]
-        status = "approved" if "status: approved" in head else "draft"
+        approved = re.search(r"^status:\s*approved\s*$", spec.read_text(errors="ignore"), re.M)
+        status = "approved" if approved else "draft"
         found.append(f"{spec.parent.name} ({status})")
     return found
 
