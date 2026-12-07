@@ -1,0 +1,30 @@
+{
+  "mode": "observe",
+  "_mode_help": "observe = só telemetria e feedback pós-edição | gates = + Stop gate | enforce = + bloqueios no PreToolUse",
+  "telemetry": { "enabled": true, "log_raw": true },
+  "pre_tool_guard": {
+    "enabled_in_modes": ["enforce"],
+    "sdd_gate": "off",
+    "protected_paths": [
+      { "pattern": "^containers/mysql/init\\.sql$", "reason": "Schema é fonte da verdade: peça aprovação humana para alterar." },
+      { "pattern": "^app/src/main/resources/application[^/]*\\.ya?ml$", "reason": "Configuração/credenciais: peça aprovação humana." },
+      { "pattern": "^\\.github/workflows/", "reason": "Pipeline de CI: peça aprovação humana." },
+      { "pattern": "(^|/)\\.env", "reason": "Arquivo de segredos." },
+      { "pattern": "\\.(pem|key|p12|jks)$", "reason": "Material criptográfico." }
+    ],
+    "dangerous_commands": [
+      { "pattern": "\\brm\\s+-[a-zA-Z]*r[a-zA-Z]*f?[a-zA-Z]*\\s+(/|~|\\.\\.?(/|\\s|$))", "reason": "rm -r em raiz, home ou diretório do projeto." },
+      { "pattern": "\\bgit\\s+push\\b.*(--force|\\s-f(\\s|$))", "reason": "push forçado." },
+      { "pattern": "\\bdocker(-compose|\\s+compose)\\b.*\\bdown\\b.*(-v|--volumes)", "reason": "apaga o volume do MySQL." },
+      { "pattern": "(?i)\\bdrop\\s+(table|database)\\b", "reason": "DDL destrutivo." }
+    ]
+  },
+  "stop_gate": {
+    "enabled_in_modes": ["gates", "enforce"],
+    "run_check": true,
+    "check_command": "bash .agents/scripts/agent-check.sh",
+    "check_timeout_seconds": 110,
+    "require_tests_when_domain_changes": true,
+    "max_blocks_per_session": 2
+  }
+}

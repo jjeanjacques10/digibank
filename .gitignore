@@ -1,2 +1,6 @@
 .idea
 **/target
+# harness
+.agents/.runtime/
+.devin/config.local.json
+__pycache__/
