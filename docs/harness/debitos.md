@@ -45,7 +45,7 @@ Estes pontos não são pegos automaticamente. Os de segurança já estão regist
 | Confirmar o contrato do Devin CLI pela telemetria | Nomes dos campos de `tool_input`, diretório de execução, unidade do `timeout` e onde aparece a mensagem do `exit 2` |
 | Reinjetar contexto após `PostCompaction` | Depois de uma compactação o agente pode perder as rules e a SPEC |
 | Spotless ou Checkstyle | Formatação e nomes só são verificados em revisão |
-| Skill `spec-driven-build` | Fora do repositório; o gate de SDD só confere se existe uma SPEC aprovada |
+| Validar a skill `spec-driven-build` com uma feature real | A skill foi escrita a partir do post de SDD e ainda não rodou no Devin CLI; os nomes dos campos do frontmatter e a leitura dos templates seguem a doc, mas falta confirmar na prática |
 
 ## Ordem de ataque sugerida
 

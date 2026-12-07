@@ -5,6 +5,7 @@
   "pre_tool_guard": {
     "enabled_in_modes": ["enforce"],
     "sdd_gate": "off",
+    "block_self_approval": true,
     "protected_paths": [
       { "pattern": "^containers/mysql/init\\.sql$", "reason": "Schema é fonte da verdade: peça aprovação humana para alterar." },
       { "pattern": "^app/src/main/resources/application[^/]*\\.ya?ml$", "reason": "Configuração/credenciais: peça aprovação humana." },
