@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grava uma linha JSON por evento em .devin/harness-telemetry.jsonl. Nunca bloqueia nem falha."""
+"""Grava uma linha JSON por evento em .agents/.runtime/telemetry.jsonl. Nunca bloqueia nem falha."""
 import json
 import sys
 import time
@@ -33,8 +33,8 @@ def main():
     }
     if cfg.get("log_raw"):
         record["raw"] = clip(data)  # fase de descoberta: confirma nomes de campos reais
-    out = ROOT / ".devin" / "harness-telemetry.jsonl"
-    out.parent.mkdir(exist_ok=True)
+    out = ROOT / ".agents" / ".runtime" / "telemetry.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 

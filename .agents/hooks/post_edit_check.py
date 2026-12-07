@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PostToolUse: sensores rápidos (sem Maven) sobre o arquivo editado. Devolve achados como additionalContext.
 
-Uso manual para ver o que o repositório tem hoje:  python3 harness/hooks/post_edit_check.py --sweep
+Uso manual para ver o que o repositório tem hoje:  python3 .agents/hooks/post_edit_check.py --sweep
 """
 import re
 import subprocess

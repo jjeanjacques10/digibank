@@ -20,11 +20,11 @@ Banco que intermedeia transações entre humanos e Digimons. Java 17, Spring Boo
 
 | Arquivo | Quando ler |
 |---|---|
-| [`architecture.md`](harness/rules/architecture.md) | Criar classe, porta, adapter, endpoint ou mexer em dependência |
-| [`code-style.md`](harness/rules/code-style.md) | Escrever ou revisar qualquer código ou teste |
-| [`security.md`](harness/rules/security.md) | Endpoint, DTO, consulta, configuração, segredo ou dado pessoal |
-| [`observability.md`](harness/rules/observability.md) | Log, métrica, tratamento de erro, Actuator |
-| [`payments.md`](harness/rules/payments.md) | Valor, limite, status ou schema de pagamento |
+| [`architecture.md`](.agents/rules/architecture.md) | Criar classe, porta, adapter, endpoint ou mexer em dependência |
+| [`code-style.md`](.agents/rules/code-style.md) | Escrever ou revisar qualquer código ou teste |
+| [`security.md`](.agents/rules/security.md) | Endpoint, DTO, consulta, configuração, segredo ou dado pessoal |
+| [`observability.md`](.agents/rules/observability.md) | Log, métrica, tratamento de erro, Actuator |
+| [`payments.md`](.agents/rules/payments.md) | Valor, limite, status ou schema de pagamento |
 
 Cada rule traz a tabela "Como é verificada" (o que é automático e o que fica para revisão) e a dívida conhecida.
 
@@ -39,4 +39,4 @@ Cada rule traz a tabela "Como é verificada" (o que é automático e o que fica 
 
 ## Hooks (`.devin/hooks.v1.json`)
 
-Os hooks em `harness/hooks/` verificam as regras de forma determinística e registram telemetria em `.devin/harness-telemetry.jsonl`. Modo e limites em `harness/config.json` (`observe` → `gates` → `enforce`).
+Os hooks em `.agents/hooks/` verificam as regras de forma determinística e registram telemetria em `.agents/.runtime/telemetry.jsonl`. Modo e limites em `.agents/config.json` (`observe` → `gates` → `enforce`).

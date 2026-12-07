@@ -23,7 +23,7 @@ def clean(output: str) -> str:
 
 
 def blocks_file(session_id):
-    return ROOT / ".devin" / f".stop-blocks-{session_id or 'nosession'}"
+    return ROOT / ".agents" / ".runtime" / f"stop-blocks-{session_id or 'nosession'}"
 
 
 def main():
@@ -64,7 +64,7 @@ def main():
             pass  # não bloqueia por lentidão da infraestrutura
 
     if reasons:
-        counter.parent.mkdir(exist_ok=True)
+        counter.parent.mkdir(parents=True, exist_ok=True)
         counter.write_text(str(used + 1))
         block_stop("\n\n".join(reasons))
 

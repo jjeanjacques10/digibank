@@ -22,7 +22,7 @@
   "stop_gate": {
     "enabled_in_modes": ["gates", "enforce"],
     "run_check": true,
-    "check_command": "bash harness/scripts/agent-check.sh",
+    "check_command": "bash .agents/scripts/agent-check.sh",
     "check_timeout_seconds": 110,
     "require_tests_when_domain_changes": true,
     "max_blocks_per_session": 2

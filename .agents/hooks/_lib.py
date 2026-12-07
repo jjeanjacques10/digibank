@@ -21,7 +21,7 @@ def payload() -> dict:
 
 def config() -> dict:
     try:
-        return json.loads((ROOT / "harness" / "config.json").read_text())
+        return json.loads((ROOT / ".agents" / "config.json").read_text())
     except Exception:
         return {}
 

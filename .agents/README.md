@@ -1,6 +1,21 @@
 # Harness: como uma nova feature passa pelos hooks
 
-Este documento mostra, na ordem em que acontecem, **quando cada hook é chamado**, **o que ele executa** e **o que ele injeta de volta no contexto do agente**. O comportamento descrito é o que o código de `harness/hooks/` faz hoje.
+Este documento mostra, na ordem em que acontecem, **quando cada hook é chamado**, **o que ele executa** e **o que ele injeta de volta no contexto do agente**. O comportamento descrito é o que o código de `.agents/hooks/` faz hoje.
+
+## Estrutura
+
+```
+.agents/
+  hooks/       scripts chamados pelos eventos do Devin CLI
+  rules/       architecture, code-style, security, observability, payments
+  scripts/     agent-check.sh (o mesmo comando do CI e do hook Stop)
+  config.json  modo (observe, gates, enforce) e limites
+  .runtime/    telemetria e contadores de bloqueio (ignorado pelo git)
+.devin/
+  hooks.v1.json  liga os eventos aos scripts de .agents/hooks
+```
+
+O `hooks.v1.json` fica em `.devin/` porque é onde o Devin CLI procura a configuração de hooks do projeto. Todo o resto do harness mora em `.agents/`.
 
 ## Fluxo de uma nova feature
 
@@ -9,7 +24,7 @@ sequenceDiagram
     autonumber
     actor Dev as Dev
     participant A as Agente
-    participant H as Hooks (harness/hooks)
+    participant H as Hooks (.agents/hooks)
     participant R as Repo e Maven
     participant CI as CI do GitHub
 
@@ -89,7 +104,7 @@ sequenceDiagram
 | `Stop` | `telemetry.py`, `stop_gate.py` | O motivo do bloqueio (teste faltando ou saída do build) | Sim, com `decision: block` | `gates`, `enforce` |
 | `SessionEnd` | `telemetry.py` | Nada | Não | todos |
 
-A telemetria roda em todos os eventos, em todos os modos, e grava em `.devin/harness-telemetry.jsonl`.
+A telemetria roda em todos os eventos, em todos os modos, e grava em `.agents/.runtime/telemetry.jsonl`.
 
 ## Do mais rápido ao mais lento
 
@@ -102,7 +117,7 @@ flowchart LR
     C --> V["Revisão humana<br/>o que não é mecânico"]
 ```
 
-## Modos (`harness/config.json`)
+## Modos (`.agents/config.json`)
 
 | Modo | O que liga | Para quem |
 |---|---|---|

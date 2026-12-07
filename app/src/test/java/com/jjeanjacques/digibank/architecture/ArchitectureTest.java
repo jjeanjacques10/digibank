@@ -12,7 +12,7 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
 import static com.tngtech.archunit.library.freeze.FreezingArchRule.freeze;
 
 /**
- * Versão executável de harness/rules/architecture.md e harness/rules/payments.md.
+ * Versão executável de .agents/rules/architecture.md e .agents/rules/payments.md.
  * Roda junto com `mvn test`, então vale para o CI e para o hook de Stop sem configuração extra.
  */
 @AnalyzeClasses(packages = "com.jjeanjacques.digibank", importOptions = ImportOption.DoNotIncludeTests.class)
@@ -42,7 +42,7 @@ class ArchitectureTest {
                     .should().haveRawType(double.class).orShould().haveRawType(float.class)
                     .orShould().haveRawType(Double.class).orShould().haveRawType(Float.class);
 
-    /** Código de estilo (harness/rules/code-style.md e observability.md). */
+    /** Código de estilo (.agents/rules/code-style.md e observability.md). */
     @ArchTest
     static final ArchRule no_field_injection = GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
 

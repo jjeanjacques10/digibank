@@ -28,7 +28,7 @@ def main():
     specs = active_specs()
     lines = [
         f"Harness Digibank ativo (modo: {cfg.get('mode', 'observe')}, sessão {data.get('source', 'startup')}).",
-        "Leia AGENTS.md. Rules em harness/rules/: architecture, code-style, security, observability, payments "
+        "Leia AGENTS.md. Rules em .agents/rules/: architecture, code-style, security, observability, payments "
         "(cada uma traz o que é verificado automaticamente e a dívida conhecida).",
         f"Branch: {git('rev-parse', '--abbrev-ref', 'HEAD') or '?'} | arquivos alterados: {changed}.",
         "Specs: " + (", ".join(specs) if specs else "nenhuma em specs/"),
