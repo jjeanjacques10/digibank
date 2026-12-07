@@ -31,9 +31,11 @@ sequenceDiagram
     end
 
     rect rgb(255, 248, 235)
-    Note over Dev,R: 3. Spec primeiro (opcional: sdd_gate=block no modo enforce)
-    A->>R: escreve specs/feature/SPEC.md com status draft
-    Dev->>R: revisa e muda para status approved
+    Note over Dev,R: 3. Spec primeiro (skill spec-driven-build, gate opcional com sdd_gate=block no enforce)
+    A->>Dev: Fase 0: perguntas de contexto
+    A->>R: Fase 1 e 2: escreve specs/feature/SPEC.md com status draft e se autovalida
+    Dev->>R: revisa e muda para status approved (o agente não pode, no enforce)
+    A->>R: Fase 3 e 4: gera tasks/TASK-N e o mapa de execução
     end
 
     Note over A,R: 4. Implementação: repete a cada ferramenta usada
@@ -129,6 +131,8 @@ Só age nos modos listados em `pre_tool_guard.enabled_in_modes` (hoje `enforce`)
 | `(?i)\bdrop\s+(table\|database)\b` | DDL destrutivo. |
 
 **Gate de SDD** (`sdd_gate`, hoje `off`): com `block`, qualquer edição em `app/src/main/` é barrada enquanto não existir um `specs/*/SPEC.md` com a linha `status: approved`.
+
+**Auto-aprovação** (`block_self_approval`, padrão `true`): sem isso o gate de SDD seria trivial de contornar. Em `enforce`, qualquer escrita em `specs/*/SPEC.md` cujo conteúdo novo contenha `status: approved`, e qualquer comando de shell que cite `specs/*/SPEC.md` junto de `status: approved`, é bloqueada. A aprovação é feita pelo desenvolvedor, editando o arquivo. Consequência: reescrever por inteiro (`Write`) uma SPEC já aprovada também é barrado, o que é desejado, porque a spec mudou e precisa de nova aprovação.
 
 ### `post_edit_check.py`
 

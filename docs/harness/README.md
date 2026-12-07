@@ -50,6 +50,7 @@ AGENTS.md                         índice curto: comandos reais, mapa do código
   hooks/                          telemetry, session_start, pre_tool_guard,
                                   post_edit_check, stop_gate, _lib
   rules/                          architecture, code-style, security, observability, payments
+  skills/spec-driven-build/       SKILL.md e templates (SDD: SPEC, aprovação humana, tasks)
   scripts/agent-check.sh          o mesmo comando do CI e do hook Stop
   .runtime/                       telemetria e contadores (ignorado pelo git)
 app/src/test/.../architecture/    ArchitectureTest (ArchUnit)
@@ -95,6 +96,7 @@ O padrão é `observe`. Troque editando `"mode"` em [`.agents/config.json`](../.
 ## Limites conhecidos
 
 - `PostCompaction` só registra telemetria. Reinjetar a SPEC e as rules depois de uma compactação exigiria um marcador lido no próximo `UserPromptSubmit`.
-- A etapa de SPEC depende da skill `spec-driven-build`, que não faz parte do repositório. O gate só confere se existe `specs/*/SPEC.md` com `status: approved`.
+- O gate de SDD só confere se existe `specs/*/SPEC.md` com `status: approved`; a qualidade da SPEC vem da skill `spec-driven-build` e da revisão humana.
+- A proteção contra auto-aprovação (`block_self_approval`) só vale no modo `enforce`.
 - Não há Spotless nem Checkstyle no `pom.xml`: formatação, nomes e o uso de `Clock` ficam para revisão de PR.
 - Os sensores usam regex linha a linha. Pegam os padrões comuns, não substituem análise estática de verdade.

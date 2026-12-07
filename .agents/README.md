@@ -8,6 +8,7 @@ Este documento mostra, na ordem em que acontecem, **quando cada hook é chamado*
 .agents/
   hooks/       scripts chamados pelos eventos do Devin CLI
   rules/       architecture, code-style, security, observability, payments
+  skills/      spec-driven-build (SDD: SPEC -> aprovação humana -> tasks)
   scripts/     agent-check.sh (o mesmo comando do CI e do hook Stop)
   config.json  modo (observe, gates, enforce) e limites
   .runtime/    telemetria e contadores de bloqueio (ignorado pelo git)
@@ -44,9 +45,11 @@ sequenceDiagram
     end
 
     rect rgb(255, 248, 235)
-    Note over Dev,R: 3. Spec primeiro (opcional: sdd_gate=block no modo enforce)
-    A->>R: escreve specs/feature/SPEC.md com status draft
-    Dev->>R: revisa e muda para status approved
+    Note over Dev,R: 3. Spec primeiro (skill spec-driven-build, gate opcional com sdd_gate=block no enforce)
+    A->>Dev: Fase 0: perguntas de contexto
+    A->>R: Fase 1 e 2: escreve specs/feature/SPEC.md com status draft e se autovalida
+    Dev->>R: revisa e muda para status approved (o agente não pode, no enforce)
+    A->>R: Fase 3 e 4: gera tasks/TASK-N e o mapa de execução
     end
 
     Note over A,R: 4. Implementação: repete a cada ferramenta usada
@@ -128,5 +131,6 @@ flowchart LR
 ## Limites conhecidos
 
 - `PostCompaction` hoje só registra telemetria. Reinjetar a SPEC e as rules depois de uma compactação exigiria um marcador lido no próximo `UserPromptSubmit`.
-- A etapa 3 (SPEC) depende da skill `spec-driven-build`, que não faz parte deste repositório. O gate só confere se existe `specs/*/SPEC.md` com `status: approved`.
+- O gate de SDD só confere se existe `specs/*/SPEC.md` com `status: approved`; ele não avalia a qualidade da SPEC. A qualidade vem da skill `spec-driven-build` (checklist da Fase 2) e da revisão humana.
+- A aprovação só é protegida contra o agente no modo `enforce` (`block_self_approval`). Nos outros modos, a skill apenas instrui o agente a nunca escrever `status: approved`.
 - Os nomes dos campos de `tool_input`, o diretório de execução e a unidade do `timeout` no Devin CLI ainda precisam ser confirmados pela telemetria (`log_raw`).
