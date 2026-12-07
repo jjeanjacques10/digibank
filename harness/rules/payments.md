@@ -1,9 +1,15 @@
 # Regras de pagamentos
 
-- **Valores**: `BigDecimal` em todas as camadas. A coluna é `DECIMAL(10, 2)`. Comparar com `compareTo`, nunca `equals`.
-- **Limites**: vêm de `Frequency` (`days`, `valueLimit`). Não duplicar números mágicos em outros lugares.
-- **Chave PIX é dado pessoal**: não vai para log, mensagem de erro nem telemetria. `Payment` tem `@Data`, então `toString()` expõe a chave. Logue `payment.getId()`.
-- **Logs**: usar placeholders (`log.info("deleting id {}", id)`), nunca concatenação com dado vindo do request.
-- **Erros**: o contrato é `{"errors": ["..."]}` com 422 (regra de negócio ou validação) e 404 (não encontrado). Todo erro novo passa por `PaymentControllerAdvice`.
+Regras específicas do domínio. Segurança, log e estilo ficam em `security.md`, `observability.md` e `code-style.md`.
+
+- **Valores**: `BigDecimal` em todas as camadas; coluna `DECIMAL(10, 2)`. Compare com `compareTo`, nunca `equals`.
+- **Limites**: vêm de `Frequency` (`days`, `valueLimit`). Não duplicar número mágico em outro lugar.
+- **Tempo**: o status (`EFETUADO`/`AGENDADO`) depende do relógio. Regra nova recebe `java.time.Clock` (ver `code-style.md`).
+- **Erros**: contrato `{"errors": ["..."]}` com 422 (regra de negócio ou validação) e 404 (não encontrado), sempre via `PaymentControllerAdvice`.
 - **Schema**: `containers/mysql/init.sql` é a fonte da verdade. Mudou `PaymentEntity`? Mude o SQL no mesmo commit.
-- **Configuração**: não commitar credenciais novas. `application.yml` já tem uma senha de desenvolvimento e `ddl.auto: create` (que recria o schema a cada start): não replicar esse padrão em outro perfil.
+
+## Lacunas conhecidas (não replicar, não "consertar" sem spec)
+
+- **Sem idempotência**: `POST /payment` não aceita `Idempotency-Key`; repetir a chamada duplica o pagamento. Toda escrita nova de dinheiro deve nascer idempotente.
+- **Sem controle de concorrência**: `PaymentEntity` não tem `@Version`; duas escritas simultâneas no mesmo registro se sobrescrevem.
+- **Valor sem piso**: nada impede valor zero ou negativo em `PaymentDto.value`; `SchedulingService` só confere o teto.

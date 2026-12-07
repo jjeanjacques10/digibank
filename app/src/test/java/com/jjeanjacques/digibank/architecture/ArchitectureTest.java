@@ -4,6 +4,7 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.library.GeneralCodingRules;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noFields;
@@ -40,6 +41,25 @@ class ArchitectureTest {
             noFields().that().haveNameMatching("(?i).*(value|amount|price|balance).*")
                     .should().haveRawType(double.class).orShould().haveRawType(float.class)
                     .orShould().haveRawType(Double.class).orShould().haveRawType(Float.class);
+
+    /** Código de estilo (harness/rules/code-style.md e observability.md). */
+    @ArchTest
+    static final ArchRule no_field_injection = GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
+
+    @ArchTest
+    static final ArchRule no_standard_streams = GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
+
+    @ArchTest
+    static final ArchRule no_java_util_logging = GeneralCodingRules.NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
+
+    /**
+     * O modelo de domínio não sai pela API (architecture.md, regra 4).
+     * SuccessResponse ainda expõe Payment: freeze() congela essa violação e barra as novas.
+     */
+    @ArchTest
+    static final ArchRule dto_does_not_depend_on_domain_model =
+            freeze(noClasses().that().resideInAPackage("..adapter.input.rest.dto..")
+                    .should().dependOnClassesThat().resideInAPackage("..domain.model.."));
 
     /**
      * O código atual já tem o ciclo adapter <-> infrastructure (ConvertPayment).

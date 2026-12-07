@@ -16,16 +16,27 @@ Banco que intermedeia transações entre humanos e Digimons. Java 17, Spring Boo
 - `adapter/` — `input/rest` (controller, advice, dto), `input/mysql` (leitura), `output/mysql` (escrita), `entity`, `repository`
 - `infrastructure/` — `config` (beans) e `utils`
 
-Detalhes e convenções: [`harness/rules/architecture.md`](harness/rules/architecture.md) e [`harness/rules/payments.md`](harness/rules/payments.md).
+## Rules (leia a que se aplica à tarefa)
+
+| Arquivo | Quando ler |
+|---|---|
+| [`architecture.md`](harness/rules/architecture.md) | Criar classe, porta, adapter, endpoint ou mexer em dependência |
+| [`code-style.md`](harness/rules/code-style.md) | Escrever ou revisar qualquer código ou teste |
+| [`security.md`](harness/rules/security.md) | Endpoint, DTO, consulta, configuração, segredo ou dado pessoal |
+| [`observability.md`](harness/rules/observability.md) | Log, métrica, tratamento de erro, Actuator |
+| [`payments.md`](harness/rules/payments.md) | Valor, limite, status ou schema de pagamento |
+
+Cada rule traz a tabela "Como é verificada" (o que é automático e o que fica para revisão) e a dívida conhecida.
 
 ## Regras que não se negociam
 
-1. `domain/` não importa Spring, Jakarta nem `adapter`/`infrastructure` (o teste `ArchitectureTest` falha o build).
+1. `domain/` não importa Spring, Jakarta nem `adapter`/`infrastructure`.
 2. Dinheiro é sempre `BigDecimal`. Nunca `double`/`float`.
-3. Não logar a chave PIX nem o objeto `Payment` inteiro. Logue só o `id`.
-4. Schema do banco: `containers/mysql/init.sql` é a fonte da verdade. Mudou a entidade, muda o SQL.
-5. Mudou regra de negócio em `domain/`? Atualize ou crie teste em `src/test`.
+3. Nunca logar chave PIX nem o objeto `Payment` inteiro. Logue só o `id`.
+4. `id`, `status` e `processedAt` nunca vêm do cliente em endpoint novo.
+5. Schema: `containers/mysql/init.sql` é a fonte da verdade.
+6. Mudou regra de negócio em `domain/`? Crie ou atualize o teste.
 
 ## Hooks (`.devin/hooks.v1.json`)
 
-Os hooks em `harness/hooks/` impõem 1, 2, 3 e 5 de forma determinística e registram telemetria em `.devin/harness-telemetry.jsonl`. Modo e limites em `harness/config.json`.
+Os hooks em `harness/hooks/` verificam as regras de forma determinística e registram telemetria em `.devin/harness-telemetry.jsonl`. Modo e limites em `harness/config.json` (`observe` → `gates` → `enforce`).

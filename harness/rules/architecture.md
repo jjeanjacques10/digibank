@@ -1,13 +1,26 @@
 # Arquitetura
 
-## Convenção deste repositório (atenção: não é a hexagonal "de manual")
+Objetivo: domínio puro, dependências apontando para dentro, controller fino.
 
-- **Porta `input`** aqui significa *ler do banco*: `domain/port/input/ListPaymentsToDatabase`, implementada por `adapter/input/mysql/MySQLInput`.
-- **Porta `output`** significa *escrever no banco*: `SavePaymentToDatabase` / `DeletePaymentToDatabase`, implementadas por `adapter/output/mysql/MySQLOutput`.
-- Controllers (`adapter/input/rest`) chamam diretamente `domain/service/*` e convertem DTO ↔ modelo com `ObjectMapper`.
-- Serviços de domínio são classes simples, **sem** `@Service`. Quem as registra como bean é `infrastructure/config/BeanConfiguration`.
+## Convenção deste repositório (não é a hexagonal "de manual")
 
-Ao criar uma nova porta ou adapter, siga essa convenção em vez de "corrigir" para o padrão de manual.
+- **Porta `input`** = *ler do banco*: `domain/port/input/ListPaymentsToDatabase`, implementada por `adapter/input/mysql/MySQLInput`.
+- **Porta `output`** = *escrever no banco*: `SavePaymentToDatabase` / `DeletePaymentToDatabase`, implementadas por `adapter/output/mysql/MySQLOutput`.
+- Controllers (`adapter/input/rest`) chamam direto os serviços de `domain/service`.
+- Serviços de domínio são classes simples, **sem** `@Service`; o bean é declarado em `infrastructure/config/BeanConfiguration`.
+
+Ao criar porta ou adapter, siga essa convenção. Não "corrija" para o padrão de manual.
+
+## Onde colocar cada coisa
+
+| Preciso de... | Vai em... | Observação |
+|---|---|---|
+| Regra de negócio ou validação | `domain/service` (`validations/`) | Classe Java simples, sem anotação de framework |
+| Contrato HTTP (request/response) | `adapter/input/rest/dto` | `record`; não depende de `domain.model` |
+| Acesso a banco | `adapter/{input,output}/mysql`, `repository`, `entity` | |
+| Bean ou configuração | `infrastructure/config` | |
+| Mapeamento entidade ↔ modelo | `adapter` | Hoje está em `infrastructure/utils` (dívida) |
+| Exceção de negócio nova | `domain/exceptions` + handler em `PaymentControllerAdvice` | 422 regra/validação, 404 não encontrado |
 
 ## Dependências permitidas
 
@@ -15,18 +28,31 @@ Ao criar uma nova porta ou adapter, siga essa convenção em vez de "corrigir" p
 adapter.input.rest ──► domain.service, domain.model, adapter.input.rest.dto
 adapter.input.mysql / adapter.output.mysql ──► domain.port, domain.model, adapter.repository, adapter.entity
 infrastructure.config ──► domain.*
-domain ──► (nada fora de java.* e Lombok)
+domain ──► nada além de java.* e Lombok
 ```
 
-`adapter.input.rest` não toca em `repository`, `entity` nem nos adapters de MySQL.
+## Regras
 
-## Dívida conhecida (congelada no `ArchitectureTest`)
+1. `domain/` não importa Spring, Jakarta, `adapter` nem `infrastructure`.
+2. **Controller fino**: valida (Bean Validation), converte, chama **um** serviço de domínio e devolve DTO. Sem regra de negócio, sem repository.
+3. **Conversão DTO → modelo explícita** (método ou mapper), não `ObjectMapper.convertValue`. O `convertValue` escapa do compilador e copia campos que o cliente não pode controlar (ver `security.md`).
+4. **O modelo de domínio não sai pela API**: request e response usam DTO.
+5. **Transação**: `@Transactional` só em adapter e só quando houver mais de uma escrita. Nunca em controller nem em `domain/`.
+6. **Dependência nova no `pom.xml`** exige justificativa no PR. Prefira o que o Spring Boot já gerencia.
+7. Mudou `PaymentEntity`? Mude `containers/mysql/init.sql` no mesmo commit.
 
-`infrastructure/utils/ConvertPayment` depende de `adapter/entity/PaymentEntity` e é usado por `adapter/*`, o que cria um ciclo `adapter ↔ infrastructure`. O lugar correto desse mapper é dentro de `adapter`. O ciclo está registrado em `app/src/test/resources/archunit_store`: **novos** ciclos quebram o build, o existente não.
+## Como cada regra é verificada
 
-## Como adicionar uma validação de pagamento
+| Regra | Verificação |
+|---|---|
+| 1 | `ArchitectureTest` + sensor `domain-purity` (feedback na hora da edição) |
+| 2 | `ArchitectureTest` (REST não acessa persistência, nem `@Transactional`) |
+| 4 | `ArchitectureTest` (congelado: ver dívida) + sensor `dto-imports-domain` |
+| 3, 5, 6 | Revisão de PR |
+| 7 | Revisão de PR; `init.sql` é protegido pelo `pre_tool_guard` no modo `enforce` |
 
-1. Criar a classe em `domain/service/validations/` implementando `Validation`.
-2. Registrá-la na lista de `PaymentService`.
-3. Criar o teste ao lado, em `src/test/.../validations/`, usando `PaymentFixture`.
-4. Se lançar exceção nova: criar em `domain/exceptions/` e mapear em `PaymentControllerAdvice` (422 para regra inválida, 404 para não encontrado).
+## Dívida conhecida (congelada no `archunit_store`: novas violações quebram o build, as atuais não)
+
+- `infrastructure/utils/ConvertPayment` depende de `adapter/entity` e é usado por `adapter/*`: ciclo `adapter ↔ infrastructure`. O mapper pertence a `adapter`.
+- `adapter/input/rest/dto/SuccessResponse` expõe `domain.model.Payment` na resposta.
+- `PaymentController` usa `ObjectMapper.convertValue` nos dois sentidos.

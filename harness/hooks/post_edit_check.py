@@ -20,8 +20,22 @@ JAVA_RULES = [
      "chave PIX é dado pessoal: não logar.", None),
     ("log-whole-payment", r"\blog\.\w+\(.*,\s*(payment|paymentEntity)\s*\)",
      "Payment tem @Data e o toString() expõe a chave PIX: logue só o id.", None),
+    ("log-error-message-only", r"\blog\.error\(\s*[\w.]+\.(getMessage|toString)\(\)\s*\)",
+     "perde o stacktrace e usa o nível errado para 4xx: 4xx = log.warn; 5xx = log.error(\"msg {}\", id, ex).", None),
     ("stdout", r"System\.(out|err)\.print|\.printStackTrace\(\)",
      "use o logger (@Slf4j) em vez de stdout/printStackTrace.", None),
+    ("field-injection", r"@Autowired\b",
+     "use injeção por construtor (@RequiredArgsConstructor), nunca @Autowired.", None),
+    ("sql-concat", r"(@Query|createQuery|createNativeQuery)\s*\(.*\"\s*\+",
+     "não concatene string em consulta: use parâmetro nomeado (:nome).", None),
+    ("cors-wildcard", r"@CrossOrigin\b|allowedOrigins\(\s*\"\*\"",
+     "CORS aberto: declare origens explícitas.", None),
+    ("empty-catch", r"catch\s*\([^)]*\)\s*\{\s*\}",
+     "catch vazio engole a exceção: trate, traduza ou relance com a causa.", None),
+    ("generic-exception", r"throw\s+new\s+(RuntimeException|Exception)\s*\(",
+     "lance uma exceção de negócio específica de domain/exceptions.", None),
+    ("dto-imports-domain", r"^import\s+com\.jjeanjacques\.digibank\.domain\.model",
+     "DTO não deve depender do modelo de domínio: o modelo não sai pela API.", "/adapter/input/rest/dto/"),
 ]
 
 YAML_RULES = [
@@ -29,6 +43,12 @@ YAML_RULES = [
      "ddl.auto recria/altera o schema a cada start; o schema é init.sql."),
     ("hardcoded-secret", r"^\s*password:\s*(?!\$\{)\S+",
      "senha literal no YAML: use variável de ambiente (${DB_PASSWORD})."),
+    ("show-sql", r"show-sql:\s*true",
+     "show-sql imprime SQL (e dados) no log: só no perfil local."),
+    ("actuator-exposure", r"include:\s*[\"']?\*",
+     "Actuator expondo todos os endpoints: liste só health/info."),
+    ("actuator-details", r"show-details:\s*always",
+     "health com detalhes abertos vaza informação de infraestrutura."),
 ]
 
 
