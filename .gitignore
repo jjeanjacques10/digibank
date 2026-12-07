@@ -1,2 +1,7 @@
 .idea
 **/target
+# harness
+.devin/harness-telemetry.jsonl
+.devin/.stop-blocks-*
+.devin/config.local.json
+__pycache__/

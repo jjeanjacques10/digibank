@@ -1,0 +1,41 @@
+{
+  "SessionStart": [
+    { "matcher": "", "hooks": [
+      { "type": "command", "command": "python3 harness/hooks/telemetry.py SessionStart", "timeout": 5 },
+      { "type": "command", "command": "python3 harness/hooks/session_start.py", "timeout": 10 }
+    ] }
+  ],
+  "UserPromptSubmit": [
+    { "matcher": "", "hooks": [
+      { "type": "command", "command": "python3 harness/hooks/telemetry.py UserPromptSubmit", "timeout": 5 }
+    ] }
+  ],
+  "PreToolUse": [
+    { "matcher": ".*", "hooks": [
+      { "type": "command", "command": "python3 harness/hooks/telemetry.py PreToolUse", "timeout": 5 },
+      { "type": "command", "command": "python3 harness/hooks/pre_tool_guard.py", "timeout": 5 }
+    ] }
+  ],
+  "PostToolUse": [
+    { "matcher": ".*", "hooks": [
+      { "type": "command", "command": "python3 harness/hooks/telemetry.py PostToolUse", "timeout": 5 },
+      { "type": "command", "command": "python3 harness/hooks/post_edit_check.py", "timeout": 5 }
+    ] }
+  ],
+  "PostCompaction": [
+    { "matcher": "", "hooks": [
+      { "type": "command", "command": "python3 harness/hooks/telemetry.py PostCompaction", "timeout": 5 }
+    ] }
+  ],
+  "Stop": [
+    { "matcher": "", "hooks": [
+      { "type": "command", "command": "python3 harness/hooks/telemetry.py Stop", "timeout": 5 },
+      { "type": "command", "command": "python3 harness/hooks/stop_gate.py", "timeout": 120 }
+    ] }
+  ],
+  "SessionEnd": [
+    { "matcher": "", "hooks": [
+      { "type": "command", "command": "python3 harness/hooks/telemetry.py SessionEnd", "timeout": 5 }
+    ] }
+  ]
+}
